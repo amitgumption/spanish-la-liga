@@ -11,6 +11,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+pd.set_option("display.width", 200)
+pd.set_option("display.max_columns", None)
+
 DATA = Path(__file__).parent / "data"
 LEAGUES = {"SP1": "La Liga", "E0": "Premier League"}
 
@@ -58,6 +61,32 @@ def bootstrap_gap(df, n=10_000, seed=0):
     return fans.mean() - empty.mean(), np.percentile(drops, [2.5, 97.5])
 
 
+PHASES = ["Before\n(to Mar 2020)", "Empty\n(Jun 2020-May 2021)", "Fans back\n(2021-22)", "Normal\n(2022-23)"]
+
+
+def phase(date):
+    """Switch the cause off and on again: before, empty, fans back, normal."""
+    if date < pd.Timestamp("2020-06-01"):
+        return PHASES[0]
+    if date <= pd.Timestamp("2021-05-31"):
+        return PHASES[1]
+    if date < pd.Timestamp("2022-06-01"):
+        return PHASES[2]
+    return PHASES[3]
+
+
+def by_phase(df):
+    df = df.assign(Phase=df["Date"].map(phase))
+    out = df.groupby("Phase").agg(
+        matches=("FTR", "size"),
+        home_advantage_pts=("PtsDiff", "mean"),
+        home_yellows=("HY", "mean"),
+        away_yellows=("AY", "mean"),
+    ).reindex(PHASES)
+    out["yellow_gap"] = out["away_yellows"] - out["home_yellows"]
+    return out
+
+
 def team(df, name):
     home = df[df["HomeTeam"] == name].groupby("Period")["HomePts"].agg(["size", "mean"])
     away = df[df["AwayTeam"] == name].groupby("Period")["AwayPts"].agg(["size", "mean"])
@@ -68,17 +97,20 @@ def team(df, name):
 
 
 def main():
-    results = {}
+    results, phases = {}, {}
     for code, league in LEAGUES.items():
         df = load(code)
         s = summarise(df)
         drop, (lo, hi) = bootstrap_gap(df)
         results[league] = s
+        phases[league] = by_phase(df)
         print(f"\n=== {league} ===")
         print(s.round(2).T)
         print(f"Drop in home advantage (pts/game): {drop:.2f}  95% range {lo:.2f} to {hi:.2f}")
         print("  -> range includes 0, so it could be chance" if lo <= 0 <= hi
               else "  -> range excludes 0, unlikely to be chance alone")
+        print("\nDid it come back when fans returned?")
+        print(phases[league].rename(index=lambda i: i.replace("\n", " ")).round(2))
         if league == "La Liga":
             print("\nReal Madrid:")
             print(team(df, "Real Madrid").round(2))
@@ -100,7 +132,23 @@ def main():
     ax.legend(frameon=False)
     fig.tight_layout()
     fig.savefig(Path(__file__).parent / "home_advantage.png", dpi=200)
-    print("\nChart saved to home_advantage.png")
+
+    # Chart 2: switch the crowd off, then on again
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    for (league, t), color, dy in zip(phases.items(), ["#2b6cb0", "#c05621"], [-16, 8]):
+        ax.plot(PHASES, t["home_advantage_pts"], marker="o", color=color, label=league)
+        for x, y in enumerate(t["home_advantage_pts"]):
+            ax.annotate(f"{y:.2f}", (x, y), textcoords="offset points", xytext=(0, dy),
+                        ha="center", color=color)
+    ax.axvspan(0.5, 1.5, color="#edf2f7", zorder=0)
+    ax.set_ylim(0, 0.75)
+    ax.set_ylabel("Home minus away points per game")
+    ax.set_title("Home advantage fell without fans and came back with them")
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(frameon=False, loc="lower right")
+    fig.tight_layout()
+    fig.savefig(Path(__file__).parent / "home_advantage_phases.png", dpi=200)
+    print("\nCharts saved to home_advantage.png and home_advantage_phases.png")
 
 
 if __name__ == "__main__":

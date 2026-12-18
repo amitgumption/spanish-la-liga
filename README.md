@@ -11,4 +11,5 @@ python home_advantage.py
 
 Prints home/away win %, home advantage in points per game, yellow cards, a
 bootstrap 95% range for the drop in home advantage, and Real Madrid's home and
-away record; saves the chart to `home_advantage.png`.
+away record, and whether home advantage came back when fans returned
+(2021-22, 2022-23). Saves `home_advantage.png` and `home_advantage_phases.png`.
