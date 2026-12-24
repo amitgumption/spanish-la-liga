@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did empty stadiums kill home advantage?</title>
+<meta name="claude:search" content="Results and interview brief for a football data study: home advantage in La Liga and the Premier League with and without fans during COVID, a bootstrap test for chance, whether it came back when fans returned, referee yellow cards, a Real Madrid case, other explanations, limitations, the personal statement paragraph and likely interview questions with answers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>/*CSS*/</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band"><div class="wrap">
+<p class="tag">Home advantage study · results and interview brief</p>
+<h1>Home advantage fell without fans and came back with them</h1>
+<p class="lede">La Liga and the Premier League, 2018–19 to 2022–23: 3,800 matches, about 960 of them played in empty stadiums because of COVID. The Premier League's home advantage almost disappeared; La Liga's fell by about 40%. In both leagues it returned when fans did, and referees stopped booking away teams more than home teams while the stands were empty.</p>
+<div class="figs">
+<div class="fig r"><b>0.43 → 0.03</b><span>Premier League home advantage, points per game, fans vs empty</span></div>
+<div class="fig r"><b>0.56 → 0.34</b><span>La Liga, the same measure: about 40% lower</span></div>
+<div class="fig t"><b>0.59 · 0.58</b><span>back to normal by 2022–23 (Premier League · La Liga)</span></div>
+<div class="fig t"><b>0.18 → 0.01</b><span>extra yellow cards for away teams, Premier League, fans vs empty</span></div>
+</div>
+<img class="chart" alt="Line chart: home advantage in points per game across four phases. La Liga 0.60, 0.34, 0.48, 0.58. Premier League 0.43, 0.03, 0.27, 0.59." src="{{PHASES}}">
+</div></section>
+
+<section class="band alt"><div class="wrap two">
+<div><h2>The question and why it works</h2>
+<p>Home teams usually win more. Is that because of the crowd, or because of other things, like travel and familiar pitches? Normally you can't tell, because the crowd is always there.</p>
+<p>In 2020–21, COVID removed the crowd and left almost everything else in place: the same leagues, the same teams, the same stadiums. That's a <b>natural experiment</b>, the way economists test cause and effect when they can't run a controlled trial.</p>
+<h3>Hypothesis</h3>
+<p><b>If crowds cause home advantage</b>, then:</p>
+<ol>
+<li>home advantage should fall when stadiums are empty;</li>
+<li>it should come back when fans return;</li>
+<li>referees' favouring of home teams (fewer cards) should shrink without fans.</li>
+</ol>
+<p><b>If crowds don't matter</b> (the "null hypothesis"), home advantage should stay about the same, and any change should be no bigger than chance would produce.</p>
+</div>
+<div><h2>What was measured</h2>
+<ul>
+<li><b>Home win %, draw %, away win %</b>.</li>
+<li><b>Home advantage</b>: home points per game minus away points per game (win 3, draw 1, loss 0). Zero means no advantage.</li>
+<li><b>Yellow-card gap</b>: away yellows minus home yellows per game. Positive means away teams get booked more.</li>
+<li><b>Empty period</b>: 1 June 2020 to 31 May 2021, which is the restart after lockdown plus the whole 2020–21 season.</li>
+<li><b>Bootstrap 95% range</b> for each change, to test whether it could be chance.</li>
+</ul>
+<p class="note">Data: football-data.co.uk. Code and data: github.com/amitgumption/spanish-la-liga.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Result 1: home advantage fell, a lot in England</h2>
+<div class="scroll"><table class="stack"><thead><tr><th class="l">Measure</th><th>La Liga, fans</th><th>La Liga, empty</th><th>Premier League, fans</th><th>Premier League, empty</th></tr></thead><tbody>
+<tr><td>Matches</td><td>1,410</td><td>490</td><td>1,428</td><td>472</td></tr>
+<tr><td>Home win %</td><td>45.7</td><td>41.4</td><td>46.0</td><td>39.6</td></tr>
+<tr><td>Draw %</td><td>27.3</td><td>28.4</td><td>22.3</td><td>21.8</td></tr>
+<tr><td>Away win %</td><td>27.0</td><td>30.2</td><td>31.7</td><td>38.6</td></tr>
+<tr><td>Home points per game</td><td>1.64</td><td>1.53</td><td>1.60</td><td>1.41</td></tr>
+<tr><td>Away points per game</td><td>1.08</td><td>1.19</td><td>1.17</td><td>1.38</td></tr>
+<tr><td><b>Home advantage</b> (points)</td><td><b>0.56</b></td><td class="hl">0.34</td><td><b>0.43</b></td><td class="hl">0.03</td></tr>
+<tr><td>Home yellows per game</td><td>2.49</td><td>2.23</td><td>1.62</td><td>1.43</td></tr>
+<tr><td>Away yellows per game</td><td>2.66</td><td>2.26</td><td>1.80</td><td>1.44</td></tr>
+<tr><td><b>Yellow gap</b> (away − home)</td><td><b>0.17</b></td><td class="hl">0.03</td><td><b>0.18</b></td><td class="hl">0.01</td></tr>
+</tbody></table></div>
+<img class="chart" alt="Bar chart: home advantage with fans and in empty stadiums. La Liga 0.56 and 0.34; Premier League 0.43 and 0.03." src="{{BARS}}">
+<p>In the Premier League without fans, away teams won almost as often as home teams (38.6% vs 39.6%).</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Result 2: is it real, or could it be chance?</h2>
+<p>One season of football is noisy. A few lucky away wins could move the numbers. To check, the program <b>bootstraps</b>: it resamples the matches 10,000 times and recomputes the drop each time. The middle 95% of those results is the range the true drop probably lies in. If that range includes zero, "no change at all" can't be ruled out.</p>
+<div class="scroll"><table class="stack"><thead><tr><th class="l">Comparison</th><th>Change</th><th>95% range</th><th class="l">Verdict</th></tr></thead><tbody>
+<tr><td>Premier League: fans minus empty</td><td>0.40</td><td>0.12 to 0.67</td><td class="l hl">unlikely to be chance</td></tr>
+<tr><td>La Liga: fans minus empty</td><td>0.22</td><td>−0.03 to 0.48</td><td class="l">could be chance (only just)</td></tr>
+<tr><td>Premier League: 2022–23 minus empty</td><td>0.56</td><td>0.20 to 0.92</td><td class="l hl">unlikely to be chance</td></tr>
+<tr><td>La Liga: 2022–23 minus empty</td><td>0.24</td><td>−0.10 to 0.57</td><td class="l">could be chance</td></tr>
+<tr><td>Yellow gap, Premier League: fans minus empty</td><td>0.17</td><td>0.01 to 0.33</td><td class="l hl">unlikely to be chance (only just)</td></tr>
+<tr><td>Yellow gap, La Liga: fans minus empty</td><td>0.14</td><td>−0.05 to 0.33</td><td class="l">could be chance</td></tr>
+</tbody></table></div>
+<p><b>How to say it:</b> the Premier League result is clear on its own. La Liga's drop is large but sits right on the edge. That's the same split as the published research: one well-known study found home advantage roughly halved without fans, another found the effect too small to rule out chance. With only one season of empty stadiums, both readings are possible, and the answer depends on how much data you have.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Result 3: it came back when fans returned</h2>
+<p>This is the strongest evidence. Switching the cause off and then on again is how scientists run experiments. If home advantage fell without fans <i>and</i> came back with them, something other than the crowd would have to explain both moves.</p>
+<div class="scroll"><table class="stack"><thead><tr><th class="l">Phase</th><th>La Liga matches</th><th>La Liga home adv.</th><th>La Liga yellow gap</th><th>PL matches</th><th>PL home adv.</th><th>PL yellow gap</th></tr></thead><tbody>
+<tr><td>Before (to Mar 2020)</td><td>650</td><td>0.60</td><td>0.15</td><td>668</td><td>0.43</td><td>0.20</td></tr>
+<tr><td>Empty (Jun 2020–May 2021)</td><td>490</td><td class="hl">0.34</td><td class="hl">0.03</td><td>472</td><td class="hl">0.03</td><td class="hl">0.01</td></tr>
+<tr><td>Fans back (2021–22)</td><td>380</td><td>0.48</td><td>0.15</td><td>380</td><td>0.27</td><td>0.09</td></tr>
+<tr><td>Normal (2022–23)</td><td>380</td><td>0.58</td><td>0.23</td><td>380</td><td>0.59</td><td>0.24</td></tr>
+</tbody></table></div>
+<div class="two">
+<div><h3>What it shows</h3>
+<ul>
+<li>Both leagues follow the same V shape: fall, partial return in 2021–22, full return by 2022–23.</li>
+<li>The yellow-card gap follows the same shape.</li>
+<li>Two leagues and two separate measures moving together is much harder to explain by luck than one number.</li>
+</ul></div>
+<div><h3>What to be careful about</h3>
+<ul>
+<li>No single season-to-season step is proven on its own: 2021–22 vs empty is 0.24 points (range −0.11 to 0.59) in England, 0.14 (−0.19 to 0.47) in Spain.</li>
+<li>Why only a partial return in 2021–22? In La Liga, stadiums were capped at 40–60% until about October 2021. Counting only La Liga matches from October 2021 (312 matches), home advantage is <b>0.56</b>, back to its pre-COVID level.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap two">
+<div><h2>Result 4: referees</h2>
+<p><b>With fans</b>, away teams get more yellow cards than home teams: about 0.15–0.20 more per game. Referees tend to go easier on the home side when the crowd is loud.</p>
+<p><b>Without fans</b>, that gap almost vanished (0.03 in La Liga, 0.01 in the Premier League): both teams were booked about equally.</p>
+<p><b>When fans returned</b>, the gap came back (0.15–0.24).</p>
+<p>This suggests one way crowds create home advantage: they put pressure on the referee. Many published studies found the same.</p>
+</div>
+<div><h2>The Real Madrid angle (for the interview)</h2>
+<div class="scroll"><table><thead><tr><th class="l">Real Madrid</th><th>Home ppg</th><th>Away ppg</th><th>Gap</th></tr></thead><tbody>
+<tr><td class="l">Fans (70 home, 71 away)</td><td>2.27</td><td>1.82</td><td>0.45</td></tr>
+<tr><td class="l">Empty (25 home, 24 away)</td><td>2.40</td><td>2.29</td><td class="hl">0.11</td></tr>
+</tbody></table></div>
+<ul>
+<li>The gap shrank, but not because home results got worse: Madrid got much <b>better away</b>, probably because the opposing crowds were gone too.</li>
+<li><b>Too few games</b> to conclude anything: one or two results would move the numbers a lot.</li>
+<li><b>The stadium changed too:</b> Madrid played at the small Alfredo Di Stéfano stadium while the Bernabéu was rebuilt, so the crowd and the ground changed at the same time. (Check the exact dates: about June 2020 to September 2021.)</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div><h2>Other explanations (confounders)</h2>
+<p>Other things changed in 2020–21 at the same time as the crowds disappeared. Each could partly explain the result.</p>
+<ol>
+<li><b>Packed fixture list:</b> a late, squeezed season, many games 3–4 days apart.</li>
+<li><b>Five substitutes</b> allowed from the June 2020 restart. (To check: the Premier League reportedly went back to three for 2020–21 while La Liga kept five.)</li>
+<li><b>Almost no pre-season</b> after 2019–20 ended in July and August: more injuries, less sharp teams.</li>
+<li><b>COVID absences:</b> players missing at short notice.</li>
+<li><b>Travel and bubbles:</b> away trips may simply have felt different.</li>
+<li><b>Different stadiums</b> for some clubs (Real Madrid).</li>
+<li><b>VAR</b> was still new (La Liga from 2018–19, Premier League from 2019–20).</li>
+<li><b>Not fully empty:</b> some Premier League games had 2,000 fans in December 2020 and up to 10,000 in May 2021.</li>
+</ol>
+</div>
+<div><h2>Ruling one out: VAR</h2>
+<p>The off-and-on-again check can rule some of these out. VAR is the clearest example:</p>
+<blockquote>"VAR was new around then too, so I wondered if it explained the referee result. But VAR stayed when the fans came back, and the home advantage came back with the fans. So VAR can't explain the dip, but crowds can."</blockquote>
+<p>The same logic weakens explanations that only happened in 2020–21 but don't explain the timing of the recovery. Fixture congestion and the missing pre-season did end at about the time fans returned, so they can't be fully ruled out. That's why the honest conclusion is "crowds were a big part of it", not "the only reason".</p>
+<h2>Limitations</h2>
+<ul>
+<li>Only one season of empty stadiums: small sample, wide ranges.</li>
+<li>Team strength not controlled (three teams change each season).</li>
+<li>Results and cards are blunt; expected goals (xG) would be less noisy.</li>
+<li>Two leagues only.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band alt pb"><div class="wrap">
+<div class="box">
+<h2>The personal statement paragraph</h2>
+<blockquote>I then tried the same idea on something I love. I follow La Liga and the Premier League closely. In 2020–21, both leagues were played mostly without fans because of COVID, so I could compare the same teams with and without crowds. Using five seasons of match data, I checked whether home advantage disappeared. In the Premier League it almost did, and in La Liga it fell by about 40%. Referees also stopped giving away teams more yellow cards than home teams, and when fans returned, both effects came back. Still, I could not be sure the crowds were the only reason, because other things also changed that season, like the packed fixture list and new substitution rules, and one season of matches is a small sample. I want to learn how to answer questions like this properly.</blockquote>
+<p class="note">Why it's worded this way: "almost did" and "about 40%" match the numbers exactly (no rounding La Liga up to "halved"); "came back" is what makes it his own natural experiment; "the only reason" is honest without being falsely modest.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Interview questions and answers</h2>
+<div class="two">
+<dl>
+<dt>Tell us about your project.</dt><dd>"COVID gave a natural experiment: the same teams played with and then without fans. I used five seasons of La Liga and Premier League results to see whether home advantage changed. It almost disappeared in England, fell about 40% in Spain, and came back in both when fans returned."</dd>
+<dt>What is a natural experiment?</dt><dd>"When something outside your control changes one thing and leaves the rest roughly the same, so you can compare before and after like in an experiment. Here, COVID removed the crowds."</dd>
+<dt>How did you measure home advantage?</dt><dd>"Home points per game minus away points per game. I used points, not just wins, so draws count."</dd>
+<dt>How do you know it wasn't luck?</dt><dd>"I used a bootstrap: I resampled the matches 10,000 times. For the Premier League the range for the drop was 0.12 to 0.67 points, so it doesn't include zero. For La Liga it was −0.03 to 0.48, so I can't rule out chance there."</dd>
+<dt>Why are the two leagues different?</dt><dd>"Partly sample size and noise. It could also be real: crowd effects might differ between countries, or Spanish teams may rely less on the crowd. I'd need more seasons or leagues to tell."</dd>
+<dt>Correlation or causation?</dt><dd>"On its own it's a correlation in time. What makes it closer to causation is that it fell when fans left and came back when they returned, in two leagues, and the referee data moved the same way."</dd>
+<dt>What else could explain it?</dt><dd>"The packed fixture list, five substitutes, no pre-season, COVID absences. VAR I could rule out, because it stayed when the fans came back but the home advantage returned."</dd>
+<dt>What did you find about referees?</dt><dd>"With fans, away teams get more yellow cards; without fans, that difference vanished. That suggests crowds influence referees."</dd>
+</dl>
+<dl>
+<dt>Your results vs the published studies?</dt><dd>"One study found home advantage roughly halved without fans; another found the effect too small to rule out chance. My two leagues show both: the Premier League is clear, La Liga is borderline."</dd>
+<dt>What about Real Madrid?</dt><dd>"Their home-away gap shrank from 0.45 to 0.11 points, because they got better away. But it's only about 25 home games, and they were playing at a different stadium, so I don't draw a conclusion from it."</dd>
+<dt>What would you do with more time?</dt><dd>"Add more leagues for more empty-stadium matches, use expected goals instead of results, control for team strength using betting odds, and test with the partly-full matches removed."</dd>
+<dt>What was hardest?</dt><dd>"Defining the empty period: it starts in the middle of one season and ends at the end of the next. And reading the dates correctly, day first."</dd>
+<dt>What does this have to do with economics?</dt><dd>"Economists often can't run experiments, so they look for natural ones, like a policy change in one place but not another. This is the same method. And home advantage affects real money: prize money, betting markets and ticket prices."</dd>
+<dt>What did you learn?</dt><dd>"That a big difference isn't automatically a real one: you have to check for chance, and look for other explanations. And that a result is stronger if you can switch the cause off and on again."</dd>
+<dt>If you had to bet: do crowds cause home advantage?</dt><dd>"Yes, I think they're a large part of it, especially through referees. But I'd say 'a large part', not 'all of it'."</dd>
+</dl>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap two">
+<div><h2>Words to know</h2>
+<dl>
+<dt>Natural experiment</dt><dd>An outside event that changes one thing, letting you compare as if it were an experiment.</dd>
+<dt>Hypothesis / null hypothesis</dt><dd>The idea being tested ("crowds matter") and the "nothing changed" alternative it is tested against.</dd>
+<dt>Bootstrap</dt><dd>Resampling your own data many times to see how much a result could move by chance.</dd>
+<dt>95% range (confidence interval)</dt><dd>The range the true value probably lies in. If it includes zero, "no effect" can't be ruled out.</dd>
+<dt>Confounder</dt><dd>Something else that changed at the same time and could explain the result.</dd>
+<dt>Sample size</dt><dd>How many matches. Fewer matches, wider ranges, less certainty.</dd>
+</dl></div>
+<div><h2>Check before the interview</h2>
+<ul>
+<li>Run <code>python home_advantage.py</code> and read every number yourself.</li>
+<li>Look up the two studies quoted in the plan (University of Leeds; Reade and Singleton, University of Reading) and note their exact numbers.</li>
+<li>Confirm Real Madrid's Di Stéfano dates.</li>
+<li>Confirm the substitution rules for 2020–21 in each league.</li>
+<li>Be able to explain the bootstrap in two sentences without notes.</li>
+</ul></div>
+</div></section>
+</body></html>
