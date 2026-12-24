@@ -65,11 +65,35 @@
 </tbody></table></div>
 <img class="chart" alt="Bar chart: home advantage with fans and in empty stadiums. La Liga 0.56 and 0.34; Premier League 0.43 and 0.03." src="{{BARS}}">
 <p>In the Premier League without fans, away teams won almost as often as home teams (38.6% vs 39.6%).</p>
+<h3>Why 490 empty-stadium matches, not 380?</h3>
+<p>The empty period covers more than one season. COVID stopped the 2019–20 season in March 2020; both leagues restarted in June 2020 and finished it behind closed doors. Those restart matches had no fans, so they count as empty too.</p>
+<div class="scroll"><table><thead><tr><th class="l">Matches</th><th>La Liga</th><th>Premier League</th></tr></thead><tbody>
+<tr><td class="l">2019–20 before lockdown (fans)</td><td>270</td><td>288</td></tr>
+<tr><td class="l">2019–20 restart, June–July 2020 (empty)</td><td>110</td><td>92</td></tr>
+<tr><td class="l">2020–21, whole season (empty)</td><td>380</td><td>380</td></tr>
+<tr><td class="l"><b>Empty period total</b></td><td><b>490</b></td><td><b>472</b></td></tr>
+<tr><td class="l">All five seasons</td><td>1,900</td><td>1,900</td></tr>
+</tbody></table></div>
+<p class="note">La Liga's restart was its last 11 rounds (11 × 10 = 110). The Premier League's is 92, not a round number, because some teams had a game in hand when play stopped. The "Before" phase is 2018–19 plus the first part of 2019–20: 380 + 270 = 650 in La Liga, 380 + 288 = 668 in the Premier League. Including the restart matches adds about 100 empty-stadium matches per league, which matters when the sample is small.</p>
 </div></section>
 
 <section class="band alt"><div class="wrap">
 <h2>Result 2: is it real, or could it be chance?</h2>
-<p>One season of football is noisy. A few lucky away wins could move the numbers. To check, the program <b>bootstraps</b>: it resamples the matches 10,000 times and recomputes the drop each time. The middle 95% of those results is the range the true drop probably lies in. If that range includes zero, "no change at all" can't be ruled out.</p>
+<p>Football results contain luck: a deflected goal, a missed penalty. With only about 470–490 empty-stadium matches per league, a few lucky away wins could move the numbers. So is a drop of 0.40 points real, or partly luck? The <b>bootstrap</b> answers "if the season had gone slightly differently, how much would my answer change?"</p>
+<div class="two">
+<div><h3>How it works</h3>
+<ol>
+<li>Take the 472 empty-stadium matches and pick 472 of them at random, <b>with replacement</b>: some get picked twice, some not at all, like drawing a card, writing it down and putting it back.</li>
+<li>Do the same with the 1,428 fans-present matches.</li>
+<li>Work out the drop in home advantage for this made-up season (maybe 0.35 this time).</li>
+<li>Repeat 10,000 times. Each repeat is a season that could have happened, given the matches we saw.</li>
+</ol></div>
+<div><h3>Reading the 95% range</h3>
+<p>Sort the 10,000 drops and cut off the lowest 2.5% and the highest 2.5%. The middle 95% is the range the real drop plausibly lies in.</p>
+<p><b>Rule of thumb:</b> if the range includes zero, it could be chance; if it doesn't, chance alone is unlikely.</p>
+<p class="note">The name comes from "pulling yourself up by your own bootstraps": it measures uncertainty using only the data you already have. Strictly, the method catches the true value 95% of the time; "the range the true drop plausibly lies in" is a fair way to say it.</p></div>
+</div>
+<blockquote>"One season of football has a lot of luck in it, so I resampled the matches 10,000 times to see how much the result could move by chance. In the Premier League, the drop stayed above zero in 95% of the resamples, so it's unlikely to be luck. In La Liga, it didn't quite, so I can't be sure there."</blockquote>
 <div class="scroll"><table class="stack"><thead><tr><th class="l">Comparison</th><th>Change</th><th>95% range</th><th class="l">Verdict</th></tr></thead><tbody>
 <tr><td>Premier League: fans minus empty</td><td>0.40</td><td>0.12 to 0.67</td><td class="l hl">unlikely to be chance</td></tr>
 <tr><td>La Liga: fans minus empty</td><td>0.22</td><td>−0.03 to 0.48</td><td class="l">could be chance (only just)</td></tr>
@@ -178,6 +202,7 @@
 <dt>Your results vs the published studies?</dt><dd>"One study found home advantage roughly halved without fans; another found the effect too small to rule out chance. My two leagues show both: the Premier League is clear, La Liga is borderline."</dd>
 <dt>What about Real Madrid?</dt><dd>"Their home-away gap shrank from 0.45 to 0.11 points, because they got better away. But it's only about 25 home games, and they were playing at a different stadium, so I don't draw a conclusion from it."</dd>
 <dt>What would you do with more time?</dt><dd>"Add more leagues for more empty-stadium matches, use expected goals instead of results, control for team strength using betting odds, and test with the partly-full matches removed."</dd>
+<dt>Why 490 empty matches if a season has 380?</dt><dd>"The 2019–20 season was paused in March and finished without fans in June and July, so I included those 110 matches as well as the whole 2020–21 season."</dd>
 <dt>What was hardest?</dt><dd>"Defining the empty period: it starts in the middle of one season and ends at the end of the next. And reading the dates correctly, day first."</dd>
 <dt>What does this have to do with economics?</dt><dd>"Economists often can't run experiments, so they look for natural ones, like a policy change in one place but not another. This is the same method. And home advantage affects real money: prize money, betting markets and ticket prices."</dd>
 <dt>What did you learn?</dt><dd>"That a big difference isn't automatically a real one: you have to check for chance, and look for other explanations. And that a result is stronger if you can switch the cause off and on again."</dd>
